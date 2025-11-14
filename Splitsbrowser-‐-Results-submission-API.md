@@ -54,6 +54,7 @@ curl -X POST "YOUR_FUNCTION_URL/uploadResults" \
 -H "Content-Type: application/json" \
 -d '{
       "apiKey": "YOUR_API_KEY",
+      "UserId": "abecd23456",
       "eventData": {
         "name": "Forest Challenge",
         "date": "2024-08-15T11:00:00.000Z",
