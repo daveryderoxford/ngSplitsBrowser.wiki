@@ -76,7 +76,7 @@ https://www.splitsbrowser.org.uk/results/graph/<event_key>.
   "eventKey": "event_key"
 }
 ```
-### Error Responses
+### Error Responses. 
 401 Unauthorized: The provided apiKey is missing or invalid.  
 ```
 { "error": "A valid API key is required." }
