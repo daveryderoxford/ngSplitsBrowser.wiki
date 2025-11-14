@@ -57,6 +57,7 @@ curl -X POST "YOUR_FUNCTION_URL/uploadResults" \
       "eventData": {
         "name": "Forest Challenge",
         "date": "2024-08-15T11:00:00.000Z",
+        "UserId": "abecd23456",
         "club": "FOREST",
         "nationality": "SWE",
         "discipline": "Long"
