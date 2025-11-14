@@ -19,7 +19,7 @@ The request body must be a JSON object with the following properties:
 | Field         | Type     | Description                                                                                             | Required |
 | :------------ | :------- | :------------------------------------------------------------------------------------------------------ | :------- |
 | `apiKey`      | `string` | Your unique API key for authentication.                                                                 | Yes      |
-| `UserId`      | `string` | User identifier provided when you obtain your API key                                                             | Yes      |
+| `userId`      | `string` | User identifier provided when you obtain your API key                                                             | Yes      |
 | `eventData`   | `object` | An object containing the details of the event. See the `eventData` section below for more details.      | Yes      |
 | `resultsData` | `string` | A string containing the entire content of the results file. The format can be IOF XML, CSV, or HTML. | Yes      |
 
@@ -54,11 +54,10 @@ curl -X POST "YOUR_FUNCTION_URL/uploadResults" \
 -H "Content-Type: application/json" \
 -d '{
       "apiKey": "YOUR_API_KEY",
-      "UserId": "abecd23456",
+      "userId": "abecd23456",
       "eventData": {
         "name": "Forest Challenge",
         "date": "2024-08-15T11:00:00.000Z",
-        "UserId": "abecd23456",
         "club": "FOREST",
         "nationality": "SWE",
         "discipline": "Long"
