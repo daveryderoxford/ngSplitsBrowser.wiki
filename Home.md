@@ -18,7 +18,7 @@ When logged in, details of uploaded events may be displayed and be updated via t
 An API is available for third party systems to upload splits results via HTTP.
 This API supports IOF XML versions 2 and 3 formats. 
 
-See for [[My Wonderful Wiki Page]] for detailed description.
+See for [[Splitsbrowser ‐ Results submission API]] for detailed description.
 
 ## Results file formats
 
