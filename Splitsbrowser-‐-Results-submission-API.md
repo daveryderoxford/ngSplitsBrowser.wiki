@@ -1,19 +1,18 @@
-### `uploadResults` API
 
 The `uploadResults` API endpoint may be used to upload event results to splitsbrowser.
 
-#### Endpoint
+### Endpoint
 
 *   **URL:** `www.splitsbrowser.org.uk/uploadResults` 
 *   **Method:** `POST`
 *   **Headers:** `Content-Type: application/json`
 
-#### Authentication
+### Authentication
 
-The API uses a key-based authentication system. A valid `apiKey` must be included in the JSON body of your `POST` request.
-To request an API Key
+The API uses a key-based authentication system. A valid `apiKey` must be included in the JSON body of your `POST` request.  
+To request an API Key mail support@splitsbrowser.org.uk .
 
-#### Request Body
+### Request Body
 
 The request body must be a JSON object with the following properties:
 
@@ -26,11 +25,11 @@ The request body must be a JSON object with the following properties:
 
 ---
 
-#### `eventData` Object
+### `eventData` Object
 
 This object contains metadata about the orienteering event.
 
-##### Mandatory Fields
+#### Mandatory Fields
 
 | Field         | Type     | Description                               | Example                 |
 | :------------ | :------- | :---------------------------------------- | :---------------------- |
@@ -39,19 +38,17 @@ This object contains metadata about the orienteering event.
 | `club`        | `string` | Club Abbreviation.                     | "SN"               |
 | `nationality` | `string` | The 3-letter IOC country code for the event location. | "GBR"                   |
 
-##### Optional Fields
+#### Optional Fields
 
-If not provided, these fields will default to an "unknown" or empty state.
-
-| Field         | Type     | Description                               | Example                 |
+| Field         | Type     | Description                               | Default                 |
 | :------------ | :------- | :---------------------------------------- | :---------------------- |
-| `name`        | `string` | The name of the event.                    | "My Awesome Event"      |
-| `date`        | `string` | The date and time of the event in ISO 8601 format. | "2024-07-29T10:00:00.000Z" |
-| `club`        | `string` | Club Abbreviation.                     | "SN"               |
-| `nationality` | `string` | The 3-letter IOC country code for the event location. | "GBR"                   |
+| `discipline`        | `string` | Discipline of the event                   | "unknown"      |
+| `type`        | `string` | Type of the event.    | "Foot" |
+| `grade`        | `string` | Grade of the event                     | "unknown"               |
+| `webpage` | `string` | Web page of club.  | ""                   |
 
-
-Example request 
+### Example request 
+An example request to upload event data using curl is shown below. 
 ```
 curl -X POST "YOUR_FUNCTION_URL/uploadResults" \
 -H "Content-Type: application/json" \
@@ -69,26 +66,28 @@ curl -X POST "YOUR_FUNCTION_URL/uploadResults" \
 
 ```
 
-##  Success Response
-If the request is successful, the API will return a 200 OK status with a JSON body:
-The event_key may be used to display a splits graph for the event as below.
-https://www.splitsbrowser.org.uk/results/graph/<event_key>
-
-json
+### Success Response
+If the request is successful, the API will return a 200 OK status with a JSON body.  
+The event_key may be used to display a splits graph for the event as below.  
+https://www.splitsbrowser.org.uk/results/graph/<event_key>.  
+```
 {
   "success": true,
   "eventKey": "event_key"
 }
-## Error Responses
-401 Unauthorized: The provided apiKey is missing or invalid.
-json
+```
+### Error Responses
+401 Unauthorized: The provided apiKey is missing or invalid.  
+```
 { "error": "A valid API key is required." }
+```
 400 Bad Request: The eventData or resultsData fields are missing from the request body.
-json
-{ "error": "The function must be called with \"eventData\" and \"resultsData\"." }
+```
+{  "error": "The function must be called with "eventData" and "resultsData"." }
+```
 500 Internal Server Error: An unexpected error occurred, such as a problem parsing the results data or saving the event.
-json
+```
 { "error": "Error parsing results file" }
 or
-json
 { "error": "An unexpected error occurred." }
+```
