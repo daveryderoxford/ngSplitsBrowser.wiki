@@ -53,16 +53,16 @@ An example request to upload event data using curl is shown below.
 curl -X POST "https://us-central1-splitsbrowser-b5948.cloudfunctions.net/uploadResults" \
 -H "Content-Type: application/json" \
 -d '{
-   "apiKey": "YOUR_API_KEY",
+   "apiKey": "MY_API_KEY",
    "userId": "abecd23456",
    "eventData": {
       "name": "Forest Challenge",
       "date": "2024-08-15T11:00:00.000Z",
-      "club": "FOREST",
+      "club": "ACLUB",
       "nationality": "SWE",
       "discipline": "Long"
    },
-   "resultsData": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ResultList xmlns=\"http://www.orienteering.org/datastandard/3.0\" iofVersion=\"3.0\" creator=\"MeOS\" status=\"OK\"><ClassResult><Class><Name>Blue</Name></Class><PersonResult><Person><Name><Family>Smith</Family><Given>John</Given></Name></Person><Result><FinishTime>2024-08-15T11:47:32+02:00</FinishTime><Time>2552.0</Time><Status>OK</Status></Result></PersonResult></ClassResult></ResultList>"
+   "resultsData": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ResultList xmlns=\"http://www.orienteering.org/datastandard/3.0\" xmlns: xsi=\"http://www.w3.org/2001/XMLSchema-instance\" iofVersion=\"3.0\"><ClassResult><Class><Name>Blue</Name></Class><PersonResult><Person><Name><Family>Smith</Family><Given>John</Given></Name></Person><Result><FinishTime>2024-08-15T11:47:32+02:00</FinishTime><Time>2552.0</Time><Status>OK</Status></Result></PersonResult></ClassResult></ResultList>"
 }'
 ```
 
