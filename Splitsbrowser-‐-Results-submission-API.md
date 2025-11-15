@@ -3,7 +3,7 @@ The `uploadResults` API endpoint may be used to upload event results to splitsbr
 
 ### Endpoint
 
-*   **URL:** `www.splitsbrowser.org.uk/uploadResults](https://us-central1-splitsbrowser-b5948.cloudfunctions.net/uploadResults)` 
+*   **URL:** `https://us-central1-splitsbrowser-b5948.cloudfunctions.net/uploadResults` 
 *   **Method:** `POST`
 *   **Headers:** `Content-Type: application/json`
 
