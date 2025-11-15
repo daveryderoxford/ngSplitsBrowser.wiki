@@ -53,7 +53,7 @@ An example request to upload event data using curl is shown below.
 curl -X POST "https://us-central1-splitsbrowser-b5948.cloudfunctions.net/uploadResults" \
 -H "Content-Type: application/json" \
 -d '{
-   "apiKey": "3BE2529C3E537",
+   "apiKey": "MY_API_KEY",
    "userId": "f8HlxQcl0AZBPrd4IHvTEGFH4Uv2",
    "eventData": {
       "name": "Forest Challenge",
